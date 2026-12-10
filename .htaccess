@@ -1,0 +1,13 @@
+DirectoryIndex index.php index.html
+
+RewriteEngine On
+
+# Eski index.html ga murojaat qilinganda index.php ga yo'naltirish
+RewriteRule ^index\.html$ index.php [R=302,L]
+
+# Xavfsizlik: config va data papkalariga brauzerdan to'g'ridan-to'g'ri kirishni taqiqlash
+RewriteRule ^(config|data)/ - [F,L]
+
+<FilesMatch "\.(sqlite|db|sql|env)$">
+    Require all denied
+</FilesMatch>
