@@ -100,25 +100,22 @@ function init_database(PDO $pdo, bool $isPostgres): void
         )
     ");
 
-    // Boshlang'ich demo foydalanuvchilar (faqat jadval bo'sh bo'lsa)
-    $userCount = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
-    if ($userCount === 0) {
+    // Eski demo akkauntlar (admin / xodim) mavjud bo'lsa tozalash
+    $pdo->exec("DELETE FROM users WHERE username IN ('admin', 'xodim') AND email IN ('admin@urgutkoylak.uz', 'xodim@urgutkoylak.uz')");
+
+    // Asosiy administrator hisobi (agar mavjud bo'lmasa yaratiladi)
+    $checkAdmin = $pdo->prepare('SELECT COUNT(*) FROM users WHERE LOWER(username) = ?');
+    $checkAdmin->execute(['azizjon2005']);
+    if ((int) $checkAdmin->fetchColumn() === 0) {
         $stmt = $pdo->prepare(
             'INSERT INTO users (full_name, username, email, password_hash, role) VALUES (?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             'Azizjon Xalimov',
+            'azizjon2005',
+            'xalimovazizjon31@gmail.com',
+            password_hash('2005_2007', PASSWORD_DEFAULT),
             'admin',
-            'admin@urgutkoylak.uz',
-            password_hash('admin123', PASSWORD_DEFAULT),
-            'admin',
-        ]);
-        $stmt->execute([
-            'Sardor Toshmatov',
-            'xodim',
-            'xodim@urgutkoylak.uz',
-            password_hash('xodim123', PASSWORD_DEFAULT),
-            'xodim',
         ]);
     }
 

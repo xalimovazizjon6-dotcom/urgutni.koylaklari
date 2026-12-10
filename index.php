@@ -130,6 +130,13 @@ $lastUser = clean_input($_COOKIE['urgut_last_user'] ?? '', 50);
             box-shadow: none;
             color: #ffffff;
         }
+        .custom-input-group .form-control:-webkit-autofill,
+        .custom-input-group .form-control:-webkit-autofill:hover,
+        .custom-input-group .form-control:-webkit-autofill:focus {
+            -webkit-text-fill-color: #f8fafc;
+            -webkit-box-shadow: 0 0 0 1000px #0f172a inset;
+            transition: background-color 5000s ease-in-out 0s;
+        }
 
         .toggle-pass-btn {
             background: transparent;
@@ -268,7 +275,7 @@ $lastUser = clean_input($_COOKIE['urgut_last_user'] ?? '', 50);
                         <div class="input-group custom-input-group">
                             <span class="input-group-text"><i class="bi bi-person-fill fs-5"></i></span>
                             <input type="text" id="loginUsername" name="username" class="form-control"
-                                   value="<?= e($lastUser) ?>" placeholder="Masalan: admin" required autocomplete="username">
+                                   value="<?= e($lastUser) ?>" placeholder="Loginingizni kiriting" required autocomplete="username">
                         </div>
                     </div>
 
@@ -293,7 +300,7 @@ $lastUser = clean_input($_COOKIE['urgut_last_user'] ?? '', 50);
                         </div>
                         <button type="button" class="btn btn-link p-0 text-info small text-decoration-none fw-medium"
                                 data-bs-toggle="modal" data-bs-target="#helpModal">
-                            Yordam / Demo kirish
+                            Yordam
                         </button>
                     </div>
 
@@ -376,26 +383,10 @@ $lastUser = clean_input($_COOKIE['urgut_last_user'] ?? '', 50);
                     <div class="brand-icon-box">
                         <i class="bi bi-shop-window fs-1 text-info"></i>
                     </div>
-                    <h1 class="fw-bold fst-italic display-5 mb-2">XUSH KELIBSIZ!</h1>
-                    <p class="lead text-light text-opacity-75 mb-4 px-lg-2 fs-6">
+                    <h1 class="fw-bold fst-italic display-5 mb-3">XUSH KELIBSIZ!</h1>
+                    <p class="lead text-light text-opacity-75 mb-0 px-lg-3">
                         <strong>"Urgutning ko'ylaklari"</strong> — tikuvchilik korxonasi boshqaruv tizimi
                     </p>
-
-                    <div class="demo-box text-start mx-auto" style="max-width: 340px;">
-                        <div class="fw-bold text-info mb-2">
-                            <i class="bi bi-key-fill me-1"></i>Demo kirish ma'lumotlari:
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <span>Admin: <code>admin</code> / <code>admin123</code></span>
-                            <button type="button" class="btn btn-xs btn-outline-info py-0 px-2 small quick-fill-btn"
-                                    data-user="admin" data-pass="admin123" style="font-size:11px;">To'ldirish</button>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span>Xodim: <code>xodim</code> / <code>xodim123</code></span>
-                            <button type="button" class="btn btn-xs btn-outline-light py-0 px-2 small quick-fill-btn"
-                                    data-user="xodim" data-pass="xodim123" style="font-size:11px;">To'ldirish</button>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -411,8 +402,8 @@ $lastUser = clean_input($_COOKIE['urgut_last_user'] ?? '', 50);
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body small" style="color:#cbd5e1;">
-                    <p><strong>Admin sahifasiga kirish</strong> uchun <code>admin</code> / <code>admin123</code> orqali kiring.</p>
-                    <p><strong>Oddiy xodim</strong> sifatida <code>xodim</code> / <code>xodim123</code> orqali kirishingiz yoki "Ro'yxatdan o'tish" bo'limidan yangi hisob ochishingiz mumkin.</p>
+                    <p>Agar hisobingiz bo'lmasa, <strong>"Ro'yxatdan o'tish"</strong> bo'limidan yangi akkaunt yaratishingiz mumkin.</p>
+                    <p>Parolingizni unutgan bo'lsangiz, korxona administratoriga murojaat qiling.</p>
                     <p class="mb-0 text-info"><i class="bi bi-shield-check me-1"></i>"Eslab qolish" belgilansa, xavfsiz HttpOnly kuki orqali sessiyangiz saqlanadi.</p>
                 </div>
             </div>
@@ -468,15 +459,6 @@ $lastUser = clean_input($_COOKIE['urgut_last_user'] ?? '', 50);
                 const isPass = input.type === 'password';
                 input.type = isPass ? 'text' : 'password';
                 icon.className = isPass ? 'bi bi-eye-slash fs-5' : 'bi bi-eye fs-5';
-            });
-        });
-
-        // Demo tugmalari bilan tezkor to'ldirish
-        document.querySelectorAll('.quick-fill-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                switchTab('login');
-                document.getElementById('loginUsername').value = btn.dataset.user;
-                document.getElementById('loginPassword').value = btn.dataset.pass;
             });
         });
 
